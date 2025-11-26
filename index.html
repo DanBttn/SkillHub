@@ -27,25 +27,41 @@
     </div>
   </div>
 
-  <div class="card card-border bg-base-100 w-96">
+  <div x-data="$store.question">
+   
+  <div class="card card-border bg-base-100 w-96" >
     <div class="card-body">
-      <h2 class="card-title">Comment s'appelle le frère de Sasuke Uchiwa ?</h2>
-      <form>
+      <h2 class="card-title" x-text="currentQuestion.question"></h2>
+      <form x-on:submit.prevent="validate" >
+        <template x-for="answer in currentQuestion.answers ">
         <div class="flex items-center gap-2">
-          <input type="radio" name="radio-1" class="radio-sm" checked="'checked" />
-          <label for="radio-1">Itachi</label>
+          <input type="radio" name="radio-1" class="radio-sm" x-bind:value="answer" x-bind:disabled="isValidated"/>
+          <label for="radio-1" x-text="answer" x-bind:class=" isValidated ? (answer === currentQuestion.answer ? 'text-green-500' : 'text-red-500') : ''"></label>
+          
         </div>
-        <div class="flex items-center gap-2">
-          <input type="radio" name="radio-2" class="radio-sm" />
-          <label for="radio-2">Obito</label>
-        </div>
-      </form>
+      </template>
       <div class="card-actions">
-        <button class="btn btn-primary btn-xs">Valider</button>
-      </div>
+                <button class="btn btn-secondary btn-xs" type="button"
+                        @click="prevQuestion()"
+                        x-show="currentQuestionIndex > 0">
+                    Précédent
+                </button>
+                <button class="btn btn-primary btn-xs" type="submit">
+                    Valider
+                </button>
+                <button class="btn btn-secondary btn-xs" type="button"
+                        @click="nextQuestion()"
+                        x-show="currentQuestionIndex < questions.length - 1">
+                    Suivant
+                </button>
+            </div>
+      </form>
+      
     </div>
   </div>
+</div>  
 
+  <script type="module" src="src/main.ts"></script>
 
 </body>
 
